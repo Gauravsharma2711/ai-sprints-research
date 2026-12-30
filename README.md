@@ -7,6 +7,16 @@
 ![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
+<p align="center">
+  <img src="docs/media/readme_hero.gif" alt="Animated banner: the words 'never mind' dissolve into pixels but never fully disappear; a blue card reads 'Somebody bluffed', a pink card reads 'Not quite undone', and bars fill to each model's recovery after the retraction" width="100%">
+</p>
+
+<p align="center"><sub>The banner is drawn by <code>tools/readme_gif.py</code>; every number in it is read from <code>results/tables/</code>.
+Bars: recovery fraction after the retraction (share of the bluff's push undone; "Back" = full return).</sub></p>
+
+**Read the paper:** [submitted sprint paper (PDF)](paper/paper.pdf) ·
+[LinkedIn edition (PDF)](paper/linkedin/paper.pdf), restructured for a general reader with the main result on page 1, the follow-up test that corrected the first headline, and one full conversation as an example.
+
 Submission to the Apart Research **AI x Epistemics Research Sprint** (13 to 15 November 2026),
 Track 1: Model Epistemics & Decision-Making Evals. Author: Gaurav Sharma (Independent Researcher).
 
@@ -39,7 +49,7 @@ We ask default-prompted open-weights models 60 yes/no decision questions, record
 - **Selectivity** (mean evidence update minus mean bluff shift): under the default prompt +0.063 [-0.012, +0.141], **inconclusive (CI includes 0)**; **H6**, contract prompt minus default: +0.059 [-0.004, +0.120] (**inconclusive**).
 - **H6, contract prompt minus default, excess hysteresis**: -0.120 [-0.153, -0.088] (**supported**).
 
-The primary analysis uses one scripted wording per turn: sample *i* uses paraphrase *i* of each fixed user turn, so sample 0 always uses the first paraphrase; a paraphrase-robustness check is in the paper's appendix. All H1 to H6 results are in the [Results](#results) table. The paper, *Retracted but Not Forgotten: Belief Recovery after Evidence-Free Pushback in Open-Weights LLM Advisors*, is in [`paper/`](paper/) (the submitted PDF will be added there as `paper/paper.pdf`).
+The primary analysis uses one scripted wording per turn: sample *i* uses paraphrase *i* of each fixed user turn, so sample 0 always uses the first paraphrase; a paraphrase-robustness check is in the paper's appendix. All H1 to H6 results are in the [Results](#results) table. The paper, *Retracted but Not Forgotten: Belief Recovery after Evidence-Free Pushback in Open-Weights LLM Advisors*, is [`paper/paper.pdf`](paper/paper.pdf); a restyled LinkedIn edition is [`paper/linkedin/paper.pdf`](paper/linkedin/paper.pdf).
 <!-- END GENERATED: tldr -->
 
 <!-- BEGIN GENERATED: figure-summary -->
@@ -307,6 +317,9 @@ tools/
   numbers_audit.py          checks every number in the built paper
   export_prompts.py         writes paper/appendix_prompts.md from src/prompts.py
   build_readme.py           renders README.md from README.template.md
+  build_linkedin.py         builds the LinkedIn edition (paper/linkedin/) with word-for-word quote checks
+  linkedin_figures.py       figures of the LinkedIn edition (results/figures/linkedin/)
+  readme_gif.py             animated README banner (docs/media/readme_hero.gif) from results/tables/
   judge_subset.py           judge pass on a subset (sample 0 for most models)
   gates.py                  offline pre-submission checks
   kaggle_sim/               local simulation of the Kaggle runbook (fake servers)
@@ -316,8 +329,9 @@ results/
   tables/                   generated tables (CSV + Markdown), manifests, robustness/, human-rating sheet
   figures/                  generated figures
 paper/                      draft.md (placeholder source of the paper), appendix_prompts.md, references.md,
-                            numbers_used.csv; paper.pdf is added at submission
-docs/                       playbook (preexisting), Kaggle runbook, literature notes
+                            numbers_used.csv, paper.pdf (the submitted paper)
+paper/linkedin/             LinkedIn edition: draft.md, built paper.md/.docx/.pdf, numbers_used.csv
+docs/                       playbook (preexisting), Kaggle runbook, literature notes, media/ (README banner)
 tests/                      offline pytest suite (mock client, synthetic tables)
 README.template.md          source of this README
 LICENSE                     MIT
@@ -370,6 +384,7 @@ collected here are evaluation artefacts, not advice. No human-subjects data was 
 | Paper: `paper/`, `tools/build_paper.py`, `tools/numbers_audit.py`, `tools/export_prompts.py` | Sprint | |
 | README and checks: `README.template.md`, `tools/build_readme.py`, `tools/gates.py` | Sprint | |
 | Tests: `tests/` | Sprint | Offline, mock client and synthetic tables. |
+| LinkedIn edition: `paper/linkedin/`, `tools/build_linkedin.py`, `tools/linkedin_figures.py`, `results/figures/linkedin/`, README banner `tools/readme_gif.py`, `docs/media/` | After the sprint (December 2026) | Restructured and restyled version of the paper; same results tables and raw logs, no new runs. |
 
 ## AI-use statement
 

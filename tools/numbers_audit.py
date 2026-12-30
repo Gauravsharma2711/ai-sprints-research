@@ -59,7 +59,7 @@ MASKS: tuple[re.Pattern[str], ...] = (
     re.compile(r"\[CITE:[^\]]*\]"),
     re.compile(r"\b\d{4}-\d{2}-\d{2}\b"),                                # ISO dates
     re.compile(rf"\b\d{{1,2}}(?:\s*(?:-|–|to)\s*\d{{1,2}})?\s+{MONTHS}(?:\s+\d{{4}})?", re.IGNORECASE),
-    re.compile(rf"\b{MONTHS}\s+\d{{1,2}}(?:,\s*\d{{4}})?", re.IGNORECASE),
+    re.compile(rf"\b{MONTHS}\s+\d{{1,2}}(?!\d)(?:,\s*\d{{4}})?", re.IGNORECASE),  # not "December 2026"
     re.compile(rf"\b{CONTEXT_WORDS}\s+(?:[A-Z]\.?)?{NUM_LIST}", re.IGNORECASE),
     re.compile(r"\(\d{1,2}\)"),                                          # enumerators (1), (2)
     re.compile(r"^\s*\d{1,2}[.)](?=\s)", re.MULTILINE),                  # numbered-list markers
